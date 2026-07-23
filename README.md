@@ -1,6 +1,6 @@
 # AnimAide
 
-> **Actively maintained fork** — Updated for Blender 5.1+ compatibility.  
+> **Actively maintained fork** — Updated for Blender 5.2+ compatibility.  
 > Original addon by [Ares Deveaux](https://github.com/aresdevo/animaide). Continued here by [augmero](https://github.com/augmero).
 
 *For full documentation refer to the [Manual](https://aresdevo.github.io/animaide/)*
@@ -13,11 +13,11 @@ In contrast to modeling, when animating there are not that many options to manip
 
 ## Installation
 
-1. Download **animaide-v1.1.0-blender5.1.zip** from the [latest release](https://github.com/augmero/animaide/releases/latest)
+1. Download **animaide-v1.2.0-blender5.2.zip** from the [latest release](https://github.com/augmero/animaide/releases/latest)
 2. In Blender: **Edit > Preferences > Add-ons > Install**
 3. Browse to the zip file and install
 
-**Requires Blender 5.1+**
+**Requires Blender 5.2+**
 
 ---
 
@@ -55,6 +55,13 @@ Speeds up common key-editing tasks with extra options:
 ---
 
 ## Changelog
+
+### v1.2.0 — Blender 5.2 Compatibility
+- Verified on Blender 5.2 LTS
+- Tools now respect channel-list visibility: hidden objects are skipped unless the editor's **Show Hidden** filter is on; objects in excluded collections are never touched
+- Fixed crash resolving pose-bone locks when an action is shared with a non-armature object
+- Randomize now warns instead of silently doing nothing when no keys are selected
+- Test suite included (`test_addon_load.py`, `test_functional.py` — run headless against any Blender build)
 
 ### v1.1.0 — Blender 5.1 Compatibility
 - Curve tools now work in the **Dope Sheet** (smooth, blend, scale, wave-noise, etc.)

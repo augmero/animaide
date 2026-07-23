@@ -170,6 +170,32 @@ def poll(context):
                 selected)
 
 
+def channel_visible_items(context, items):
+    """Keep only the items whose channels the animation editor actually shows.
+
+    Objects from excluded collections (or other view layers) never show, and
+    hidden objects only show when the editor's Show Hidden filter is on --
+    mirrors the channel list, so tools never edit curves the user cannot see.
+    Non-object items (pose bones) pass through untouched.
+    """
+    if not items:
+        return items
+    dopesheet = getattr(context.space_data, 'dopesheet', None)
+    if dopesheet is None:
+        return items
+    show_hidden = dopesheet.show_hidden
+    view_layer_objects = context.view_layer.objects
+    visible = []
+    for item in items:
+        if isinstance(item, bpy.types.Object):
+            if item.name not in view_layer_objects:
+                continue
+            if not show_hidden and not item.visible_get():
+                continue
+        visible.append(item)
+    return visible
+
+
 def get_items(context, any_mode=False):
     """returns objects"""
     if any_mode:
@@ -185,9 +211,9 @@ def get_items(context, any_mode=False):
     if context.area.type == 'VIEW_3D':
         return selected
     elif context.space_data.dopesheet.show_only_selected:
-        return selected
+        return channel_visible_items(context, selected)
     else:
-        return bpy.data.objects
+        return channel_visible_items(context, bpy.data.objects)
 
 
 text_handle = None

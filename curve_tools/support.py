@@ -248,9 +248,15 @@ def is_fcurve_locked(obj, fcurve):
 
     # Check if the fcurve is related to a pose bone
     if fcurve.data_path.startswith("pose.bones"):
+        # The action can be paired with a non-armature object (shared or
+        # misassigned actions, shape-key/NLA sources) -- no pose means we
+        # cannot resolve the bone, so treat the fcurve as unlocked.
+        pose = getattr(obj, "pose", None)
+        if pose is None:
+            return False
         bone_name = fcurve.data_path.split('"')[1]  # Extract the bone name
-        bone = obj.pose.bones.get(bone_name)
-        
+        bone = pose.bones.get(bone_name)
+
         if not bone:
             return False
 

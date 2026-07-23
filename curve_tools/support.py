@@ -171,7 +171,7 @@ def to_execute(self, context, function, *args):
                             continue
                         elif under_cursor:
                             self.selected_keys = under_cursor
-                        elif self.tool_type in ('SMOOTH', 'TIME_OFFSET', 'WAVE_NOISE', 'SCALE_AVERAGE'):
+                        elif self.tool_type in ('SMOOTH', 'TIME_OFFSET', 'WAVE_NOISE', 'RANDOMIZE', 'SCALE_AVERAGE'):
                             self.report({'WARNING'}, "This tool only works on frames with keys")
                             continue
 

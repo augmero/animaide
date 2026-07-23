@@ -25,7 +25,7 @@ bl_info = {
     "description": "Helpful tools to manipulate keys on f-curves",
     "author": "Ares Deveaux",
     "version": (1, 1, 0),
-    "blender": (5, 1, 0),
+    "blender": (5, 2, 0),
     "location": "Graph Editor - Dope Sheet - Timeline - 3D View - sidebar and menu bar",
     "warning": "This addon is still in development.",
     "category": "Animation",
